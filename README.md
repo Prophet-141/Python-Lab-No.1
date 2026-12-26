@@ -99,5 +99,5 @@ curl.exe -s http://127.0.0.1:8000/state
 Ответ: код - ``` 200 ```, текст - ``` {"available": {"A": 4}, "active_ids": ["r2"]} ```.
 
 ## GitHub Actions
-* Упавший запуск:
-* Успешный запуск после исправления:
+* [Упавший из-за теста запуск](https://github.com/Prophet-141/Python-Lab-No.1/actions/runs/51995379255/job/160762910100)
+* [Успешный запуск после исправления](https://github.com/Prophet-141/Python-Lab-No.1/actions/runs/51996427038/job/160766235130)
