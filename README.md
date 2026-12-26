@@ -4,9 +4,9 @@
 ## Описание работы
 Сам сервис по сути состоит из двух файлов ``` business.py ``` и ``` app.py ```.
 * ``` business.py ``` - класс бизнес-логики ``` 'ReservationService' ``` и исключение ``` 'BusinessError' ```
-* ``` app.py ``` - HTTP-слой на FastAPI: создаёт приложение, загружает начальные данные из JSON-файла, создаёт экземпляр ``` 'Reservation Service' ``` и объявляет возможные маршруты:
+* ``` app.py ``` - HTTP-слой на FastAPI: создаёт приложение, загружает начальные данные из JSON-файла, создаёт экземпляр ``` 'ReservationService' ``` и объявляет возможные маршруты:
   * POST /reservations - резервирование товара;
-  * DELETE /reservations/{reservation_id} - удаление информации о резервировании товара;
+  * DELETE /reservations/{reservation_id} - отмена активного резерва и возвращение товара в остаток;
   * GET /state - текущее состояние товаров (сколько свободно от брони и ID клиентов, зарезервировавших их).
 
 ## Установка
@@ -29,7 +29,7 @@ source .venv/bin/activate
 
 3. Установите зависимости
 ```powershell
-pip install -r requirements-dev.txt
+python -m pip install -r requirements-dev.txt
 ```
 ## Запуск сервиса
 Сервис запускается данной командой:
@@ -42,11 +42,11 @@ python -m uvicorn app:app --reload
 Изначально сервис подгружает начальные данные из ``` examples/config.json ```, однако можно передать путь к альтернативному файлу конфигурации через переменную окружения ``` APP_CONFIG ``` одной из следующих команд (необходим JSON-файл с содержимым формата ``` {"stock": {"A": 10, "B": 15}} ```):
 * Windows (PowerShell)
 ```powershell
-%env:APP_CONFIG="path/to/custom_config.json"
+$env:APP_CONFIG = "path\to\custom_config.json"
 ```
 * Linux (Bash)
 ```bash
-export APP_CCONFIG=path/to/custom_config.json
+export APP_CONFIG=path/to/custom_config.json
 ```
 ## Запуск тестов и линтера
 Запускайте из корня:
@@ -97,3 +97,7 @@ curl.exe --% -s -X POST http://127.0.0.1:8000/reservations -H "Content-Type: app
 curl.exe -s http://127.0.0.1:8000/state
 ```
 Ответ: код - ``` 200 ```, текст - ``` {"available": {"A": 4}, "active_ids": ["r2"]} ```.
+
+## GitHub Actions
+* Упавший запуск:
+* Успешный запуск после исправления:
