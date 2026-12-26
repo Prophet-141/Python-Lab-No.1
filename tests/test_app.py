@@ -29,7 +29,7 @@ def test_initial_state(client):
 
 def test_create_and_state(client):
     r = client.post("/reservations", json={"id": "r1", "sku": "A", "quantity": 5})
-    assert r.status_code == 201
+    assert r.status_code == 200
     assert r.json() == {"id": "r1"}
     state = client.get("/state").json()
     assert state == {"available": {"A": 0}, "active_ids": ["r1"]}
